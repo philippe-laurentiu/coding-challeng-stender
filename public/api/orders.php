@@ -13,6 +13,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $body = json_decode(file_get_contents('php://input'), true);
 $items = $body['items'] ?? [];
 
+if (count($items) == 0) {
+    //TODO create right response add case to api. Ticket CANTEEN-105
+    jsonResponse('test', 422);
+}
+
 $productsById = array_column(loadProducts(), null, 'id');
 $total = 0;
 
