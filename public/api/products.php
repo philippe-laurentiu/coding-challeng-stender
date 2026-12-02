@@ -11,7 +11,7 @@ $query = trim($_GET['q'] ?? '');
 if ($query !== '') {
     $products = array_filter(
         $products,
-        fn(array $product) => strpos($product['name'], $query)
+        fn(array $product) => stripos($product['name'], $query) !== false
     );
 }
 

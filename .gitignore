@@ -1,3 +1,4 @@
 node_modules/
 public/dist/
 data/orders.json
+.DS_Store
