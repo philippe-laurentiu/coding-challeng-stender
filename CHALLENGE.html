@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canteen Challenge</title>
+  <style>
+    :root {
+      --bg: #fff; --surface: #fff; --text: #1d2330; --muted: #5f6675;
+      --border: #e1e4ea; --accent: #14324a; --accent-soft: #eaf0f4;
+      --code-bg: #f0f2f5; --ok: #1b7a3a; --warn: #9a6200;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+    [id] { scroll-margin-top: 80px; }
+    section, article { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    h2 { margin: 2rem 0 1rem; font-size: 1.4rem; }
+    h2:first-child { margin-top: 0; }
+    h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    h4 { margin: 1rem 0 .25rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    p { margin: .4rem 0; }
+    a { color: var(--accent); }
+    code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    pre { background: var(--code-bg); padding: .9rem 1rem; border-radius: 8px; overflow-x: auto; margin: .6rem 0; }
+    pre code { background: none; padding: 0; }
+    ol, ul { margin: .3rem 0; padding-left: 1.4rem; }
+    .note { background: var(--accent-soft); border-radius: 8px; padding: .6rem .9rem; margin: .8rem 0; }
+    .rules li { list-style: none; margin-left: -1.4rem; }
+    .ticket-id { display: inline-block; font: 600 .8rem ui-monospace, monospace; color: var(--accent); background: var(--accent-soft); padding: .15rem .5rem; border-radius: 4px; margin-bottom: .4rem; }
+    .bonus { color: var(--warn); background: transparent; border: 1px solid currentColor; }
+    .fix { border: 1px dashed var(--border); border-radius: 8px; padding: .6rem .9rem; min-height: 2.5rem; color: var(--muted); font-style: italic; }
+    .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--muted); }
+    /* Stender header */
+    :root { --navy: #14324a; --line: #2b2340; }
+    body { background: #fff; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-top: 3px solid var(--line); }
+    .site-header .bar { max-width: 1100px; margin: 0 auto; padding: 0 16px; height: 62px; display: flex; align-items: center; gap: 1.5rem; }
+    .logo { display: flex; align-items: center; gap: .45rem; text-decoration: none; color: var(--navy); flex-shrink: 0; }
+    .logo span { font: 700 1.55rem/1 "Montserrat", "Segoe UI", system-ui, sans-serif; letter-spacing: .02em; }
+    .site-header nav { margin-left: auto; display: flex; gap: .25rem; overflow-x: auto; background: none; border: 0; position: static; }
+    .site-header nav a { color: var(--navy); text-decoration: none; padding: .4rem .6rem; font-size: .92rem; font-weight: 500; white-space: nowrap; border-bottom: 2px solid transparent; }
+    .site-header nav a:hover { border-bottom-color: #e30613; }
+    .stripes { height: 28px; background:
+        repeating-linear-gradient(105deg, rgba(255,255,255,.55) 0 2px, transparent 2px 9px),
+        linear-gradient(90deg, #d9d9d9 0 17%, #c5d42a 22%, #8fb04a 33%, #5d97ad 48%, #6fa9bd 60%, #93c79b 72%, #a9cf6a 86%, #c5d42a 100%); }
+    .page-title { max-width: 860px; margin: 0 auto; padding: 2rem 16px 0; }
+    .page-title h1 { margin: 0; color: var(--navy); font-size: 1.9rem; }
+    .page-title p { margin: .3rem 0 0; color: #5f6675; }
+    @media (max-width: 640px) { .site-header .bar { height: auto; flex-wrap: wrap; padding: .6rem 16px; gap: .4rem; } .site-header nav { margin-left: 0; width: 100%; } }
+    .search { display: flex; gap: .5rem; margin: .4rem 0 .6rem; }
+    .search input[type="search"] { flex: 1; min-width: 0; padding: .45rem .7rem; font-size: 1rem; border: 1px solid var(--border); border-radius: 6px; }
+    .search button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: .45rem .9rem; font-size: .95rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+<header class="site-header" id="top">
+    <div class="bar">
+      <a class="logo" href="#top" aria-label="Stender">
+        <span>STENDER</span>
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="none" stroke="#14324a" stroke-width="3"/><rect x="14.5" y="7" width="3" height="12" fill="#14324a"/><rect x="14.5" y="22" width="3" height="3" fill="#e30613"/></svg>
+      </a>
+      <nav>
+        <a href="#start">Start</a>
+        <a href="#task">Task &amp; rules</a>
+        <a href="#t101">101</a>
+        <a href="#t102">102</a>
+        <a href="#t103">103</a>
+        <a href="#t104">104</a>
+        <a href="#t105">105</a>
+        <a href="#t106">106</a>
+        <a href="#t107">107</a>
+      </nav>
+    </div>
+  </header>
+  <div class="stripes"></div>
+
+  <div class="page-title">
+    <h1>Canteen Order – Coding Challenge</h1>
+    <p>A small full-stack app (PHP · TypeScript · JavaScript) with a few bugs to fix.</p>
+  </div>
+
+  <main>
+    <h2 id="start">Welcome</h2>
+    <section>
+      <p>This is a small web app for ordering food from the company canteen. Some colleagues have reported bugs – your job is to fix them.</p>
+      <p class="meta"><span><strong>Time:</strong> about 30–60 minutes</span><span>You don't have to finish everything – quality beats quantity.</span></p>
+
+      <h4>Start the app</h4>
+      <p>Requirement: <strong>Docker Desktop</strong> (running). Open a terminal in this folder and run:</p>
+      <pre><code>docker compose up</code></pre>
+      <p>Then open <a href="http://localhost:8000">http://localhost:8000</a>. Stop with <code>Ctrl+C</code>.</p>
+      <p>The container (PHP 8.2 + Node.js) compiles the TypeScript in watch mode and starts the PHP built-in server. After changing a file, just reload the page in your browser (TypeScript is recompiled automatically).</p>
+
+      <h4>Project structure</h4>
+<pre><code>backend/lib.php        PHP helper functions
+public/api/*.php       PHP API endpoints (products, orders)
+public/index.html      the page
+frontend/*.ts          frontend code (TypeScript)
+frontend/*.js          frontend helpers (plain JavaScript)
+data/products.json     product data (prices in cents)
+public/dist/           compiled output – do not edit</code></pre>
+    </section>
+
+    <h2 id="task">Your task</h2>
+    <section>
+      <p>Work through the tickets below. For each ticket, be ready to explain the <strong>root cause</strong> in one or two sentences. We'll go through your changes together afterwards.</p>
+      <h4>Rules</h4>
+      <ul class="rules">
+        <li>✅ Google without AI answers (see <a href="#links">Useful links</a>) or an alternative search engine without AI answers, Stack Overflow, MDN, php.net, DeepL – all allowed.</li>
+        <li>⚠️ AI chatbots (ChatGPT, Copilot, …) only as an exception if you are completely stuck – please tell us before you use one.</li>
+        <li>💬 Feel free to ask us questions at any time. Thinking out loud is welcome!</li>
+      </ul>
+
+      <h4 id="links">Useful links</h4>
+      <form class="search" action="https://www.google.com/search" method="get" target="_blank">
+        <input type="hidden" name="udm" value="14">
+        <input type="search" name="q" placeholder="Google search without AI …" aria-label="Google search without AI">
+        <button type="submit">Search</button>
+      </form>
+      <ul>
+        <li>Google without AI answers: <a href="https://www.google.com/search?udm=14&amp;q=typescript+interface" target="_blank">https://www.google.com/search?udm=14&amp;q=…</a></li>
+        <li>JavaScript reference (MDN): <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference" target="_blank">developer.mozilla.org/en-US/docs/Web/JavaScript/Reference</a></li>
+        <li>TypeScript handbook: <a href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank">typescriptlang.org/docs/handbook</a></li>
+        <li>PHP manual (covers PHP 8.2): <a href="https://www.php.net/manual/en/" target="_blank">php.net/manual/en</a></li>
+      </ul>
+    </section>
+
+    <h2>Tickets</h2>
+
+    <article id="t101">
+      <span class="ticket-id">CANTEEN-101 · PHP</span>
+      <h3>Search does not find products</h3>
+      <h4>Summary</h4>
+      <p>Searching for a product returns no or too few results.</p>
+      <h4>Steps to reproduce</h4>
+      <ol>
+        <li>Open the app.</li>
+        <li>Type <code>Coffee</code> into the search field.</li>
+      </ol>
+      <h4>Expected Results</h4>
+      <p>“Coffee Crema” and “Iced coffee” are shown. The search should not be case-sensitive (<code>coffee</code> and <code>COFFEE</code> give the same results).</p>
+      <h4>Actual Results</h4>
+      <p>“No products found.” Searching for <code>coffee</code> only shows “Iced coffee”.<br>Searching for <code>Crema</code> finds “Coffee Crema”, but searching for <code>Coffee</code> does not.</p>
+    </article>
+
+    <article id="t102">
+      <span class="ticket-id">CANTEEN-102 · TypeScript</span>
+      <h3>Wrong product in the cart</h3>
+      <h4>Summary</h4>
+      <p>Adding a second, different product increases the quantity of the first product instead.</p>
+      <h4>Steps to reproduce</h4>
+      <ol>
+        <li>Click “Add to cart” on “Coffee Crema”.</li>
+        <li>Click “Add to cart” on “Peppermint tea”.</li>
+      </ol>
+      <h4>Expected Results</h4>
+      <p>The cart shows “Coffee Crema × 1” and “Peppermint tea × 1”.</p>
+      <h4>Actual Results</h4>
+      <p>The cart shows “Coffee Crema × 2”.</p>
+    </article>
+
+    <article id="t103">
+      <span class="ticket-id">CANTEEN-103 · JavaScript</span>
+      <h3>“3 for 2” promotion calculates wrong prices</h3>
+      <h4>Summary</h4>
+      <p>The promotion “3 for 2” (for every 3 items of the same product, 1 is free) gives a discount too early.</p>
+      <h4>Steps to reproduce</h4>
+      <ol>
+        <li>Add “Coffee Crema” (1.80 €) to the cart twice.</li>
+        <li>Look at the price of the cart line.</li>
+      </ol>
+      <h4>Expected Results</h4>
+      <p>2 × Coffee Crema = 3.60 € (no item free yet).<br>3 items = 3.60 €, 5 items = 7.20 €, 6 items = 7.20 €.</p>
+      <h4>Actual Results</h4>
+      <p>2 × Coffee Crema = 1.80 €. 5 items = 5.40 €.<br>The total in the order confirmation is different from the total in the cart.</p>
+    </article>
+
+    <article id="t104">
+      <span class="ticket-id">CANTEEN-104 · JavaScript</span>
+      <h3>Wrong pick-up date in the order confirmation</h3>
+      <h4>Summary</h4>
+      <p>The pick-up date in the order confirmation shows the wrong month.</p>
+      <h4>Steps to reproduce</h4>
+      <ol>
+        <li>Add any product to the cart.</li>
+        <li>Click “Place order”.</li>
+      </ol>
+      <h4>Expected Results</h4>
+      <p>The confirmation shows tomorrow's date in the format <code>DD.MM.YYYY</code> (e.g. “Pick-up on 12.11.2026” if today is 11.11.2026).</p>
+      <h4>Actual Results</h4>
+      <p>The month is one too low, e.g. “Pick-up on 12.10.2026”.</p>
+    </article>
+
+    <article id="t105">
+      <span class="ticket-id bonus">CANTEEN-105 · Bonus · PHP</span>
+      <h3>Empty orders can be placed</h3>
+      <h4>Summary</h4>
+      <p>An order can be placed with an empty cart.</p>
+      <h4>Steps to reproduce</h4>
+      <ol>
+        <li>Open the app (cart is empty).</li>
+        <li>Click “Place order”.</li>
+      </ol>
+      <h4>Expected Results</h4>
+      <p>The order is rejected by the server (HTTP status <code>422</code>) and the page shows the error message “Your cart is empty.”. No order is saved in <code>data/orders.json</code>.</p>
+      <h4>Actual Results</h4>
+      <p>“Order #1 (0.00 €) has been received.” – an empty order is saved.</p>
+    </article>
+    <article id="t106">
+      <span class="ticket-id bonus">CANTEEN-106 · Bonus · JavaScript</span>
+      <h3>Sorting the product list does not work</h3>
+      <h4>Summary</h4>
+      <p>The product list ignores the selected sort order.</p>
+      <h4>Steps to reproduce</h4>
+      <ol>
+        <li>Open the app.</li>
+        <li>Look at the product list (sort order “Name (A–Z)” is selected).</li>
+        <li>Switch the sort order to “Price (low to high)”.</li>
+      </ol>
+      <h4>Expected Results</h4>
+      <p>“Name (A–Z)”: Apple, Cheese roll, Coffee Crema, Iced coffee, …<br>“Price (low to high)”: Apple (0.80 €), Pretzel (1.20 €), Mineral water (1.30 €), …</p>
+      <h4>Actual Results</h4>
+      <p>The list is not sorted at all – it always starts with “Coffee Crema”, “Iced coffee”, “Peppermint tea”, no matter which sort order is selected.</p>
+    </article>
+
+    <article id="t107">
+      <span class="ticket-id bonus">CANTEEN-107 · Bonus · TypeScript</span>
+      <h3>Cart is lost after reloading the page</h3>
+      <h4>Summary</h4>
+      <p>All items in the cart disappear when the page is reloaded.</p>
+      <h4>Steps to reproduce</h4>
+      <ol>
+        <li>Add some products to the cart.</li>
+        <li>Reload the page (F5).</li>
+      </ol>
+      <h4>Expected Results</h4>
+      <p>The cart still contains the same products and quantities (stored in the browser, e.g. <code>localStorage</code>). After an order has been placed, the cart stays empty after a reload. Invalid or old data in the storage must not break the page.</p>
+      <h4>Actual Results</h4>
+      <p>The cart is empty after the reload.</p>
+    </article>
+  </main>
+</body>
+</html>

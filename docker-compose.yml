@@ -1,0 +1,16 @@
+# Usage: docker compose up   ->   http://localhost:8000
+services:
+  app:
+    build: .
+    init: true
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - .:/app
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      HOST: 0.0.0.0
+      HOME: /tmp
+      # Polling, so file changes are detected on Windows/macOS bind mounts
+      TSC_WATCHFILE: DynamicPriorityPolling
+      TSC_WATCHDIRECTORY: DynamicPriorityPolling
