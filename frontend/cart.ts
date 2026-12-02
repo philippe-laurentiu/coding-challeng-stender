@@ -5,8 +5,8 @@ export class Cart {
   private items: CartItem[] = [];
 
   add(product: Product): void {
-    const existing = this.items.find((item) => (item.product.id = product.id));
-
+    const existing = this.items.find((item) => (item.product.id === product.id));
+    console.log(existing)
     if (existing) {
       existing.quantity++;
     } else {
