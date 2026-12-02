@@ -18,7 +18,6 @@ export const PROMO_GROUP_SIZE = 3;
  * @returns {number} line total in cents
  */
 export function calculateLineTotal(price, quantity) {
-  const freeItems = Math.round(quantity / PROMO_GROUP_SIZE);
-
+  const freeItems = Math.floor(quantity / PROMO_GROUP_SIZE);
   return (quantity - freeItems) * price;
 }
