@@ -9,8 +9,7 @@
  */
 export function sortProducts(products, sortBy) {
   if (sortBy === 'price') {
-    return [...products].sort((a, b) => a.price > b.price);
+    return [...products].sort((a, b) => a.price - b.price);
   }
-
-  return [...products].sort((a, b) => a.name > b.name);
+  return [...products].sort((a, b) => a.name.localeCompare(b.name));
 }
